@@ -171,8 +171,10 @@ public class SlimefunItemStack {
                 potionMeta.setColor(color);
                 potionMeta.addCustomEffect(effect, true);
 
-                if (effect.getType().equals(PotionEffectType.SATURATION)) {
-                    im.addItemFlags(VersionedItemFlag.HIDE_ADDITIONAL_TOOLTIP);
+                if (effect.getType().equals(PotionEffectType.SATURATION) && VersionedItemFlag.HIDE_ADDITIONAL_TOOLTIP != null) {
+                    try {
+                        im.addItemFlags(VersionedItemFlag.HIDE_ADDITIONAL_TOOLTIP);
+                    } catch (Exception ignored) {}
                 }
             }
         });

@@ -1,33 +1,33 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0"
-    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-    xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
     <groupId>com.github.slimefun</groupId>
     <artifactId>Slimefun</artifactId>
     <version>5.0</version>
     <inceptionYear>2013</inceptionYear>
     <packaging>jar</packaging>
-    
+
     <!-- Project Info -->
     <description>Slimefun is a Paper plugin that simulates a modpack-like atmosphere by adding over 500 new items and recipes to your Minecraft Server.</description>
     <url>https://github.com/Slimefun/Slimefun4</url>
-    
+
     <properties>
         <!-- UTF-8 is our standard encoding for source files -->
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        
+
         <!-- Target Java 21 for MC 1.21+ -->
         <maven.compiler.source>21</maven.compiler.source>
         <maven.compiler.target>21</maven.compiler.target>
         <maven.compiler.testSource>21</maven.compiler.testSource>
         <maven.compiler.testTarget>21</maven.compiler.testTarget>
-        
+
         <!-- Paper properties for 1.21.10 -->
         <paper.version>1.21.10</paper.version>
         <paper.javadocs>https://jd.papermc.io/paper/1.21/</paper.javadocs>
         <mockbukkit.skip>true</mockbukkit.skip>
-        
+
         <!-- Default settings for sonarcloud.io -->
         <sonar.projectKey>Slimefun_Slimefun4</sonar.projectKey>
         <sonar.organization>slimefun</sonar.organization>
@@ -35,13 +35,13 @@
         <sonar.log.level>DEBUG</sonar.log.level>
         <sonar.coverage.jacoco.xmlReportPaths>target/site/jacoco/jacoco.xml</sonar.coverage.jacoco.xmlReportPaths>
     </properties>
-    
+
     <issueManagement>
         <!-- Bug Tracker -->
         <system>GitHub Issues</system>
         <url>https://github.com/Slimefun/Slimefun4/issues</url>
     </issueManagement>
-    
+
     <licenses>
         <license>
             <!-- License -->
@@ -50,7 +50,7 @@
             <distribution>repo</distribution>
         </license>
     </licenses>
-    
+
     <!-- Repositories that host our dependencies -->
     <repositories>
         <repository>
@@ -94,7 +94,7 @@
             <url>https://repo.codemc.io/repository/maven-public/</url>
         </repository>
     </repositories>
-    
+
     <build>
         <!-- /src/main/java/ contains all sources (production code) -->
         <sourceDirectory>${project.basedir}/src/main/java</sourceDirectory>
@@ -104,7 +104,7 @@
         <defaultGoal>clean package</defaultGoal>
         <!-- The name of the final jar -->
         <finalName>${project.name} v${project.version}</finalName>
-        
+
         <plugins>
             <plugin>
                 <!-- Compiler plugin -->
@@ -121,7 +121,7 @@
                     </excludes>
                 </configuration>
             </plugin>
-            
+
             <plugin>
                 <!-- Attach sources -->
                 <groupId>org.apache.maven.plugins</groupId>
@@ -136,7 +136,7 @@
                     </execution>
                 </executions>
             </plugin>
-            
+
             <plugin>
                 <!-- Plugin for Unit Tests -->
                 <groupId>org.apache.maven.plugins</groupId>
@@ -148,14 +148,14 @@
                     <skipTests>${mockbukkit.skip}</skipTests>
                 </configuration>
             </plugin>
-            
+
             <plugin>
                 <!-- Sonarcloud Scanner -->
                 <groupId>org.sonarsource.scanner.maven</groupId>
                 <artifactId>sonar-maven-plugin</artifactId>
                 <version>5.0.0.4389</version>
             </plugin>
-            
+
             <plugin>
                 <!-- Code Coverage Reports -->
                 <groupId>org.jacoco</groupId>
@@ -177,7 +177,7 @@
                     </execution>
                 </executions>
             </plugin>
-            
+
             <plugin>
                 <!-- Dependency shading -->
                 <groupId>org.apache.maven.plugins</groupId>
@@ -208,7 +208,7 @@
                             </excludes>
                         </filter>
                         <filter>
-                            <artifact>io.github.baked-libs:dough-api</artifact>
+                            <artifact>com.github.Slimefun.dough:dough-api</artifact>
                             <excludes>
                                 <exclude>io/github/bakedlibs/dough/skins/CustomGameProfile.class</exclude>
                                 <exclude>io/github/bakedlibs/dough/skins/PlayerHead.class</exclude>
@@ -225,7 +225,7 @@
                     </execution>
                 </executions>
             </plugin>
-            
+
             <plugin>
                 <!-- Javadocs -->
                 <groupId>org.apache.maven.plugins</groupId>
@@ -284,7 +284,7 @@
                 </configuration>
             </plugin>
         </plugins>
-        
+
         <resources>
             <!-- Resources we want to include, e.g. configs or language files -->
             <resource>
@@ -311,7 +311,7 @@
             </resource>
         </resources>
     </build>
-    
+
     <dependencyManagement>
         <dependencies>
             <dependency>
@@ -323,7 +323,7 @@
             </dependency>
         </dependencies>
     </dependencyManagement>
-    
+
     <dependencies>
         <!-- Development dependencies -->
         <dependency>
@@ -332,22 +332,22 @@
             <version>3.0.2</version>
             <scope>provided</scope>
         </dependency>
-        
+
         <!-- Shaded packages -->
         <dependency>
-            <groupId>io.github.baked-libs</groupId>
+            <groupId>com.github.Slimefun.dough</groupId>
             <artifactId>dough-api</artifactId>
-            <version>1.4.0</version>
+            <version>cb22e71335</version>
             <scope>compile</scope>
         </dependency>
-        
+
         <dependency>
             <groupId>io.papermc</groupId>
             <artifactId>paperlib</artifactId>
             <version>1.0.8</version>
             <scope>compile</scope>
         </dependency>
-        
+
         <!-- Paper API for 1.21.10 -->
         <dependency>
             <groupId>io.papermc.paper</groupId>
@@ -355,28 +355,28 @@
             <version>${paper.version}-R0.1-SNAPSHOT</version>
             <scope>provided</scope>
         </dependency>
-        
+
         <!-- Testing dependencies -->
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter</artifactId>
             <scope>test</scope>
         </dependency>
-        
+
         <dependency>
             <groupId>org.mockito</groupId>
             <artifactId>mockito-core</artifactId>
             <version>5.15.2</version>
             <scope>test</scope>
         </dependency>
-        
+
         <dependency>
             <groupId>org.slf4j</groupId>
             <artifactId>slf4j-simple</artifactId>
             <version>2.0.16</version>
             <scope>test</scope>
         </dependency>
-        
+
         <!-- MockBukkit for 1.21 -->
         <dependency>
             <groupId>com.github.seeseemelk</groupId>
@@ -392,7 +392,7 @@
                 </exclusion>
             </exclusions>
         </dependency>
-        
+
         <!-- Third party plugin integrations / soft dependencies -->
         <dependency>
             <groupId>com.sk89q.worldedit</groupId>
@@ -407,7 +407,7 @@
                 </exclusion>
             </exclusions>
         </dependency>
-        
+
         <dependency>
             <groupId>com.sk89q.worldedit</groupId>
             <artifactId>worldedit-bukkit</artifactId>
@@ -421,7 +421,7 @@
                 </exclusion>
             </exclusions>
         </dependency>
-        
+
         <dependency>
             <groupId>com.gmail.nossr50.mcMMO</groupId>
             <artifactId>mcMMO</artifactId>
@@ -435,7 +435,7 @@
                 </exclusion>
             </exclusions>
         </dependency>
-        
+
         <dependency>
             <groupId>me.clip</groupId>
             <artifactId>placeholderapi</artifactId>
@@ -449,7 +449,7 @@
                 </exclusion>
             </exclusions>
         </dependency>
-        
+
         <dependency>
             <groupId>me.minebuilders</groupId>
             <artifactId>clearlag-core</artifactId>
@@ -463,7 +463,7 @@
                 </exclusion>
             </exclusions>
         </dependency>
-        
+
         <dependency>
             <groupId>com.github.LoneDev6</groupId>
             <artifactId>itemsadder-api</artifactId>
@@ -477,7 +477,7 @@
                 </exclusion>
             </exclusions>
         </dependency>
-        
+
         <dependency>
             <groupId>net.imprex</groupId>
             <artifactId>orebfuscator-api</artifactId>
@@ -491,7 +491,7 @@
                 </exclusion>
             </exclusions>
         </dependency>
-        
+
         <!-- TODO: Remove this dependency -->
         <dependency>
             <groupId>commons-lang</groupId>
@@ -499,7 +499,7 @@
             <version>2.6</version>
             <scope>compile</scope>
         </dependency>
-        
+
         <!-- Mojang AuthLib for 1.21 -->
         <dependency>
             <groupId>com.mojang</groupId>

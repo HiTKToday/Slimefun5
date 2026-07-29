@@ -130,7 +130,7 @@ public enum SoundEffect {
         Preconditions.checkArgument(volume >= 0, "The volume cannot be a negative number.");
         Preconditions.checkArgument(pitch >= 0.5, "A pitch below 0.5 has no effect on the sound.");
 
-        this.defaultSound = sound.getKey().getKey();
+        this.defaultSound = sound.getKey().getKey().toLowerCase(Locale.ROOT);
         this.defaultVolume = volume;
         this.defaultPitch = pitch;
     }

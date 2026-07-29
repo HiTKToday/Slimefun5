@@ -86,7 +86,11 @@ public class ItemGroup implements Keyed {
         ItemMeta meta = item.getItemMeta();
         meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES);
         meta.addItemFlags(ItemFlag.HIDE_ENCHANTS);
-        meta.addItemFlags(VersionedItemFlag.HIDE_ADDITIONAL_TOOLTIP);
+        if (VersionedItemFlag.HIDE_ADDITIONAL_TOOLTIP != null) {
+            try {
+                meta.addItemFlags(VersionedItemFlag.HIDE_ADDITIONAL_TOOLTIP);
+            } catch (Exception ignored) {}
+        }
         this.item.setItemMeta(meta);
         this.tier = tier;
     }

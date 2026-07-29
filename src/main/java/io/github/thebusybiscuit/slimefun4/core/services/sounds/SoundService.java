@@ -1,6 +1,7 @@
 package io.github.thebusybiscuit.slimefun4.core.services.sounds;
 
 import java.util.EnumMap;
+import java.util.Locale;
 import java.util.Map;
 import java.util.logging.Level;
 
@@ -72,8 +73,8 @@ public class SoundService {
         config.setDefaultValue(sound.name() + ".volume", sound.getDefaultVolume());
         config.setDefaultValue(sound.name() + ".pitch", sound.getDefaultPitch());
 
-        // Read the values
-        String soundId = config.getString(sound.name() + ".sound");
+        // Read the values and ensure the sound id is lowercase (resource locations must be lowercase)
+        String soundId = config.getString(sound.name() + ".sound").toLowerCase(Locale.ROOT);
         float volume = config.getFloat(sound.name() + ".volume");
         float pitch = config.getFloat(sound.name() + ".pitch");
 

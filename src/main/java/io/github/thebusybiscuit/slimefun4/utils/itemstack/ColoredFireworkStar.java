@@ -23,10 +23,15 @@ public class ColoredFireworkStar {
     @ParametersAreNonnullByDefault
     public static ItemStack create(Color color, String name, String... lore) {
         FireworkEffect effect = FireworkEffect.builder().with(Type.BURST).withColor(color).build();
-        return new ItemStackEditor(Material.FIREWORK_STAR)
+        ItemStackEditor editor = new ItemStackEditor(Material.FIREWORK_STAR)
                 .setDisplayName(name)
-                .setLore(lore)
-                .addFlags(VersionedItemFlag.HIDE_ADDITIONAL_TOOLTIP)
+                .setLore(lore);
+        if (VersionedItemFlag.HIDE_ADDITIONAL_TOOLTIP != null) {
+            try {
+                editor.addFlags(VersionedItemFlag.HIDE_ADDITIONAL_TOOLTIP);
+            } catch (Exception ignored) {}
+        }
+        return editor
                 .andMetaConsumer(FireworkEffectMeta.class, meta -> meta.setEffect(effect))
                 .create();
     }

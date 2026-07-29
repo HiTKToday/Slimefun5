@@ -15,11 +15,24 @@ public class VersionedItemFlag {
     public static final ItemFlag HIDE_ADDITIONAL_TOOLTIP;
 
     static {
-        MinecraftVersion version = Slimefun.getMinecraftVersion();
+        MinecraftVersion version;
 
-        HIDE_ADDITIONAL_TOOLTIP = version.isAtLeast(MinecraftVersion.MINECRAFT_1_20_5)
-            ? ItemFlag.HIDE_ADDITIONAL_TOOLTIP
-            : getKey("HIDE_POTION_EFFECTS");
+        try {
+            version = Slimefun.getMinecraftVersion();
+        } catch (Exception e) {
+            version = null;
+        }
+
+        ItemFlag flag = null;
+
+        if (version != null && version.isAtLeast(MinecraftVersion.MINECRAFT_1_20_5)) {
+            flag = ItemFlag.HIDE_ADDITIONAL_TOOLTIP;
+        } else {
+            flag = getKey("HIDE_POTION_EFFECTS");
+        }
+
+        // Fallback: HIDE_ADDITIONAL_TOOLTIP has existed since 1.14, use it if nothing else resolved
+        HIDE_ADDITIONAL_TOOLTIP = flag != null ? flag : ItemFlag.HIDE_ADDITIONAL_TOOLTIP;
     }
 
     @Nullable
