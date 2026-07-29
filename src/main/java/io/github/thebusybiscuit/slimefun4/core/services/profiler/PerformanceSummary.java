@@ -93,7 +93,7 @@ class PerformanceSummary {
     }
 
     @ParametersAreNonnullByDefault
-    private void summarizeTimings(int count, String name, PerformanceInspector inspector, Map<String, Long> map, Function<Map.Entry<String, Long>, String> formatter) {
+    private void summarizeTimings(int count, String name, PerformanceInspector inspector, Map<String, Long> map, Function<Entry<String, Long>, String> formatter) {
         Set<Entry<String, Long>> entrySet = map.entrySet();
         List<Entry<String, Long>> results = inspector.getOrderType().sort(profiler, entrySet);
         String prefix = count + " " + name + (count != 1 ? 's' : "");
@@ -109,7 +109,7 @@ class PerformanceSummary {
 
     @Nonnull
     @ParametersAreNonnullByDefault
-    private TextComponent summarizeAsTextComponent(int count, String prefix, List<Map.Entry<String, Long>> results, Function<Entry<String, Long>, String> formatter) {
+    private TextComponent summarizeAsTextComponent(int count, String prefix, List<Entry<String, Long>> results, Function<Entry<String, Long>, String> formatter) {
         TextComponent component = new TextComponent(prefix);
         component.setColor(ChatColor.YELLOW);
 
@@ -121,7 +121,7 @@ class PerformanceSummary {
             int shownEntries = 0;
             int hiddenEntries = 0;
 
-            for (Map.Entry<String, Long> entry : results) {
+            for (Entry<String, Long> entry : results) {
                 if (shownEntries < MAX_ITEMS && (shownEntries < MIN_ITEMS || entry.getValue() > VISIBILITY_THRESHOLD)) {
                     builder.append("\n").append(ChatColor.YELLOW).append(formatter.apply(entry));
                     shownEntries++;
@@ -155,7 +155,7 @@ class PerformanceSummary {
         if (count > 0) {
             builder.append(ChatColor.YELLOW);
 
-            for (Map.Entry<String, Long> entry : results) {
+            for (Entry<String, Long> entry : results) {
                 if (inspector.isVerbose() || (shownEntries < MAX_ITEMS && (shownEntries < MIN_ITEMS || entry.getValue() > VISIBILITY_THRESHOLD))) {
                     builder.append("\n  ");
                     builder.append(ChatColor.stripColor(formatter.apply(entry)));
